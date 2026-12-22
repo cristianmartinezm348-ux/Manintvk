@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLVCKSIDE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #000000;
+      color: #8b0000;
+      min-height: 100vh;
+      padding: 24px 18px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Marca de agua tenue de calavera en el fondo */
+    .bg-skull {
+      position: fixed;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 240px;
+      height: 240px;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .diamond {
+      color: #8b0000;
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      color: #8b0000;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #8b0000;
+      margin-bottom: 16px;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .input-label {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"] {
+      background-color: #000000;
+      border: 1px solid #4a0000;
+      color: #cc0000;
+      padding: 5px 8px;
+      font-size: 0.95rem;
+      outline: none;
+      width: 170px;
+    }
+
+    input[type="text"]::placeholder {
+      color: #5c1a1a;
+    }
+
+    input[type="text"]:focus {
+      border-color: #8b0000;
+    }
+
+    button {
+      background-color: #140000;
+      border: 1px solid #4a0000;
+      color: #8b0000;
+      padding: 5px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #2b0000;
+      color: #ff1a1a;
+    }
+
+    .warning {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #8b0000;
+      margin-bottom: 24px;
+    }
+
+    #error-msg {
+      color: #ff1a1a;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .bottom-section {
+      margin-top: 75px;
+    }
+
+    .welcome-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #8b0000;
+      margin-bottom: 12px;
+    }
+
+    .bvk-link {
+      display: inline-block;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #8b0000;
+      text-decoration: none;
+    }
+
+    .bvk-link:hover {
+      color: #cc0000;
+    }
+
+    /* Pantalla oculta cuando ingresan el código correcto */
+    #unlocked-section {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid #4a0000;
+      background-color: #080000;
+    }
+
+    #unlocked-section a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 16px;
+      background-color: #8b0000;
+      color: #000000;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Calavera de fondo -->
+  <svg class="bg-skull" viewBox="0 0 24 24" fill="#8b0000">
+    <path d="M12 2C6.48 2 2 6.03 2 11c0 2.85 1.48 5.39 3.8 7.05V21c0 .55.45 1 1 1h10.4c.55 0 1-.45 1-1v-2.95C20.52 16.39 22 13.85 22 11c0-4.97-4.48-9-10-9zm-3.5 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm7 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 19v-2h1.5v2H9zm4.5 0v-2H15v2h-1.5z"/>
+  </svg>
+
+  <div class="container">
+    <div class="diamond">✦</div>
+
+    <h1>YOU'RE NOT WELCOME. NO INVITATION, NO ENTRY. ⛤ ⛤ᶻ 𝗓 𐰁 (¬⤙¬)</h1>
+
+    <div class="subtitle">Acceso exclusivo mediante invitación</div>
+
+    <div class="input-row">
+      <span class="input-label">CÓDIGO DE INVITACIÓN</span>
+      <input type="text" id="inviteCode" placeholder="Introduce tu código">
+      <button onclick="verificarCodigo()">→</button>
+    </div>
+
+    <div id="error-msg">ACCESS DENIED. INVALID INVITATION CODE.</div>
+
+    <div class="warning">
+      VERIFY THAT YOU ARE A MEMBER. ONLY ADMINS CAN SEND INVITATIONS. IF WE DISCOVER THAT YOU ARE AN INFILTRATOR, YOU WILL FACE THE CONSEQUENCES. ⛤ NO UNAUTHORIZED ACCESS ⛤
+    </div>
+
+    <!-- Sección que aparece al poner el código correcto -->
+    <div id="unlocked-section">
+      <div>ACCESS GRANTED. WELCOME TO THE INNER CIRCLE.</div>
+      <!-- CAMBIA ESTE ENLACE POR TU DISCORD O TELEGRAM -->
+      <a href="https://discord.com" target="_blank">ENTRAR AL SERVIDOR →</a>
+    </div>
+
+    <div class="bottom-section">
+      <div class="welcome-title">WELCOME TO BLVCKSIDE</div>
+      <a href="#inviteCode" class="bvk-link">→ BVK</a>
+    </div>
+  </div>
+
+  <script>
+    // AQUÍ PUEDES CAMBIAR EL CÓDIGO SECRETO DE INVITACIÓN
+    const CODIGO_SECRETO = "BVK2026";
+
+    function verificarCodigo() {
+      const input = document.getElementById("inviteCode").value.trim();
+      const errorMsg = document.getElementById("error-msg");
+      const unlocked = document.getElementById("unlocked-section");
+
+      if (input.toUpperCase() === CODIGO_SECRETO) {
+        errorMsg.style.display = "none";
+        unlocked.style.display = "block";
+      } else {
+        unlocked.style.display = "none";
+        errorMsg.style.display = "block";
+      }
+    }
+
+    document.getElementById("inviteCode").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        verificarCodigo();
+      }
+    });
+  </script>
+
+</body>
+</html>
